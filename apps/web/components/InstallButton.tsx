@@ -31,6 +31,7 @@ import {
   isStandalone,
   type InstallAffordance,
 } from '../lib/pwa/install';
+import { IconButton, XIcon } from './ui/IconButton';
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -126,14 +127,14 @@ export function InstallButton() {
           To install: tap <span className="font-semibold text-neutral-100">Share</span>, then{' '}
           <span className="font-semibold text-neutral-100">Add to Home Screen</span>.
         </span>
-        <button
-          type="button"
+        <IconButton
+          size="xs"
+          className="-mr-1 -mt-1 ml-auto"
           onClick={() => setIosHintDismissed(true)}
           aria-label="Dismiss install hint"
-          className="-mr-1 -mt-1 ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200 focus-visible:ring-2 focus-visible:ring-accent-400"
         >
-          <CloseIcon className="h-3.5 w-3.5" />
-        </button>
+          <XIcon />
+        </IconButton>
       </div>
     );
   }
@@ -177,21 +178,6 @@ function ShareIcon({ className }: { className?: string }) {
         strokeLinejoin="round"
         d="M10 2.5v9m0-9L7 5.5m3-3 3 3M5 9.5v6a1 1 0 001 1h8a1 1 0 001-1v-6"
       />
-    </svg>
-  );
-}
-
-function CloseIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
     </svg>
   );
 }

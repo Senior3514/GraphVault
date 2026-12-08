@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import type { Backlink } from '../lib/vault/links';
 import type { IndexedNote, NotePath } from '../lib/vault/types';
+import { Empty } from './ui/Empty';
 
 interface BacklinksPanelProps {
   note: IndexedNote;
@@ -129,10 +130,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       {children}
     </section>
   );
-}
-
-function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs text-neutral-600">{children}</p>;
 }
 
 interface ParentSectionProps {

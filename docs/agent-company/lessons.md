@@ -2708,3 +2708,56 @@ m.MarkdownPreview), { ssr: false, loading: () => <small fallback/> })`)
   DIFFERENT thing (a data-safety invariant about conflicting writes, not
   resilience against a downstream dependency failing) - called out
   explicitly so the two don't get conflated by a future reader.
+
+## Wave 23 - "Liquid Glass" surface treatment + shared icon-button/empty-state primitives
+
+### Audit before redesigning - the loudest complaint may already be fixed
+
+- **Rule:** when a user says "the UI is cluttered/inconsistent," don't assume
+  every symptom they're reacting to is still present - an earlier audit's
+  findings can go stale. A fresh grep found the primary-button color
+  inconsistency a prior pass had flagged (`bg-neutral-900` "primary" buttons
+  clashing with `bg-accent-500`) had ALREADY been fixed on `main` by other
+  work in between - 0 matches. Spending the redesign budget "fixing" an
+  already-fixed problem would have been wasted effort; the survey instead
+  found the REAL remaining gaps (no shared component layer, genuinely
+  cramped tap targets, glass used ad hoc but never systematized).
+
+### Glass/blur belongs on floating surfaces, never on flush-docked chrome
+
+- **Rule:** a "Liquid Glass" translucent-blur treatment only reads correctly
+  when something is actually layered BEHIND the surface (a side panel over
+  a canvas, a popover, a modal, a drawer sliding over content). Applied to
+  flush/docked chrome with nothing rendered behind it (a tab bar sitting
+  directly above the editor, no z-index layering) it either blurs nothing
+  (pointless) or looks visually broken/muddy. Audit each candidate surface
+  for whether it's actually an overlay before adding `backdrop-blur` to it -
+  don't apply a visual trend uniformly across every surface.
+
+### Consolidating duplicated UI atoms: verify true duplicates vs. intentionally distinct ones
+
+- **Rule:** a grep for "duplicate Empty state components" found 3 hits, but
+  only 2 were true duplicates (an identical one-line `<p>` component
+  copy-pasted into `NodePanel.tsx` and `BacklinksPanel.tsx`); the third
+  (`app/graph/page.tsx`'s `EmptyState`) was a deliberately distinct, richer
+  illustrated empty-view pattern for a different context (a full empty pane,
+  not an inline list placeholder). Consolidate only the ones that are
+  ACTUALLY the same thing - forcing a shared abstraction onto a
+  deliberately different pattern just because grep matched the same name is
+  a regression, not a cleanup.
+
+### A headless/sandboxed browser can fail to load an app's own vault - verify it's pre-existing before assuming a regression
+
+- **Rule:** when a UI change can't be visually verified end-to-end because
+  the app gets stuck on an unrelated loading/unlock gate (here: the vault's
+  own `ready` flag never flips true in this specific headless Chromium
+  sandbox, with no code of mine touching vault init), don't just assume the
+  gate is broken by the current change and move on regardless. `git stash`
+  the diff, reproduce the exact same stuck state against the untouched
+  baseline, then restore - confirms it's a pre-existing environment
+  limitation (not a regression) in under a minute, and is far more honest
+  than silently skipping verification or wrongly blaming the new change.
+  Fall back to the narrowest verification that IS achievable (a standalone
+  static HTML page reusing the real CSS variables/utility classes, to
+  directly confirm a new visual primitive renders as intended) rather than
+  skipping visual verification entirely.

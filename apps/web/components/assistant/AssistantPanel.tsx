@@ -35,6 +35,7 @@ import { useAISettings } from './useAISettings';
 import { useAuth } from '../../lib/api/useAuth';
 import { useServerSettings } from '../../lib/api/useServerSettings';
 import { toTrustedHTML } from '../../lib/security/trustedTypes';
+import { IconButton, XIcon } from '../ui/IconButton';
 
 /** Custom event name - dispatched by the toolbar button and command-palette. */
 export const ASSISTANT_TOGGLE_EVENT = 'graphvault:assistant-toggle';
@@ -402,14 +403,9 @@ export function AssistantPanel() {
               {isOff ? 'Off' : settings.kind === 'local' ? 'Local' : 'Server proxy'}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label="Close AI assistant"
-            className="flex h-8 w-8 items-center justify-center rounded text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200 focus-visible:ring-2 focus-visible:ring-accent-500"
-          >
-            <CloseIcon />
-          </button>
+          <IconButton size="md" onClick={() => setOpen(false)} aria-label="Close AI assistant">
+            <XIcon />
+          </IconButton>
         </div>
 
         {/* Privacy notice - always visible */}
@@ -663,21 +659,6 @@ function SparkleIcon() {
         d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.83-4.4z"
         clipRule="evenodd"
       />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className="h-4 w-4"
-      aria-hidden="true"
-    >
-      <path strokeLinecap="round" d="M4.5 4.5l11 11M15.5 4.5l-11 11" />
     </svg>
   );
 }

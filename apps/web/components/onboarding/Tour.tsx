@@ -26,6 +26,7 @@
 import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { ONBOARDING_HINT_DISMISSED_KEY, TOUR_DISMISSED_KEY } from './keys';
+import { IconButton, XIcon } from '../ui/IconButton';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -426,14 +427,9 @@ const CoachmarkCard = forwardRef<HTMLDivElement, CoachmarkCardProps>(function Co
             Tour {stepIndex + 1} / {totalSteps}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label="Close tour"
-          className="flex h-6 w-6 items-center justify-center rounded text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300 focus-visible:ring-1 focus-visible:ring-accent-500"
-        >
-          <CloseIcon />
-        </button>
+        <IconButton size="xs" onClick={onDismiss} aria-label="Close tour">
+          <XIcon />
+        </IconButton>
       </div>
 
       {/* Body */}
@@ -508,14 +504,6 @@ function InfoIcon() {
     >
       <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Z" />
       <path d="M6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
-      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }

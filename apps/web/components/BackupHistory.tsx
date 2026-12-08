@@ -22,6 +22,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { getBackupStore, type SnapshotMeta } from '../lib/vault/backups';
 import { useVaultContext } from '../lib/vault/VaultProvider';
+import { IconButton, XIcon } from './ui/IconButton';
 
 /** Custom event name used by CommandPalette to open the modal. */
 export const OPEN_BACKUP_HISTORY_EVENT = 'graphvault:open-backup-history';
@@ -248,14 +249,9 @@ export function BackupHistory() {
               export your vault or enable sync.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close version history"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-800 hover:text-neutral-200 focus-visible:ring-2 focus-visible:ring-accent-500"
-          >
-            <CloseIcon />
-          </button>
+          <IconButton size="xs" onClick={close} aria-label="Close version history">
+            <XIcon />
+          </IconButton>
         </div>
 
         {/* Feedback banner - aria-live so screen readers announce the result. */}
@@ -363,15 +359,4 @@ export function BackupHistory() {
     </div>
   );
 }
-
 // ---------------------------------------------------------------------------
-// Icons
-// ---------------------------------------------------------------------------
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
-      <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-    </svg>
-  );
-}
