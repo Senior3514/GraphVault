@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'react';
 
 import { ONBOARDING_HINT_DISMISSED_KEY, TOUR_DISMISSED_KEY } from './keys';
+import { IconButton, XIcon } from '../ui/IconButton';
 
 export { ONBOARDING_HINT_DISMISSED_KEY };
 
@@ -79,14 +80,9 @@ export function OnboardingHint() {
             <SparkleIcon />
             Quick start
           </span>
-          <button
-            type="button"
-            onClick={dismiss}
-            aria-label="Dismiss quick-start tips"
-            className="flex h-5 w-5 items-center justify-center rounded text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300 focus-visible:ring-1 focus-visible:ring-accent-500"
-          >
-            <CloseIcon />
-          </button>
+          <IconButton size="xs" onClick={dismiss} aria-label="Dismiss quick-start tips">
+            <XIcon />
+          </IconButton>
         </div>
 
         {/* Reassurance: GraphVault needs no account and works fully offline.
@@ -136,14 +132,6 @@ function SparkleIcon() {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3" aria-hidden="true">
       <path d="M8 1l1.5 4.5L14 7l-4.5 1.5L8 13l-1.5-4.5L2 7l4.5-1.5L8 1z" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
-      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }

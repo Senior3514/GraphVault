@@ -57,6 +57,7 @@ import { GraphSearch } from '../../components/graph/GraphSearch';
 import { GraphZoomControls } from '../../components/graph/GraphZoomControls';
 import { GraphLoadingSkeleton } from '../../components/graph/GraphLoadingSkeleton';
 import { NodePanel } from '../../components/graph/NodePanel';
+import { IconButton, XIcon } from '../../components/ui/IconButton';
 import type { ForceGraphHandle } from '../../components/graph/ForceGraphCanvas';
 import { EMPTY_FILTERS, filtersReducer, toCriteria } from '../../lib/graph/filters';
 import { buildRenderModel, distinctSorted, notesToInputs } from '../../lib/graph/model';
@@ -505,14 +506,13 @@ export default function GraphPage() {
               <span className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
                 Graph controls
               </span>
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => setMobileControlsOpen(false)}
                 aria-label="Close controls"
-                className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-800 hover:text-neutral-300"
               >
-                <CloseIcon />
-              </button>
+                <XIcon />
+              </IconButton>
             </div>
             {/* Controls content rendered without the aside outer wrapper */}
             <GraphControls
@@ -712,20 +712,19 @@ export default function GraphPage() {
             role="dialog"
             aria-modal="true"
             aria-label={`Details for ${selectedNode.title}`}
-            className="absolute bottom-0 left-0 right-0 z-20 max-h-[55dvh] overflow-y-auto rounded-t-2xl border-t border-neutral-800 bg-neutral-950 shadow-2xl md:hidden"
+            className="glass-strong absolute bottom-0 left-0 right-0 z-20 max-h-[55dvh] overflow-y-auto rounded-t-2xl border-t border-neutral-800 md:hidden"
             style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
           >
             {/* Drag handle + close */}
             <div className="flex items-center justify-between px-4 py-2">
               <div className="h-1 w-10 rounded-full bg-neutral-700" aria-hidden="true" />
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => handleSelect(null)}
                 aria-label="Close node panel"
-                className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-800 hover:text-neutral-300"
               >
-                <CloseIcon />
-              </button>
+                <XIcon />
+              </IconButton>
             </div>
             <NodePanel
               node={selectedNode}
@@ -796,21 +795,6 @@ function EmptyState({ message, hint }: { message: string; hint?: string }) {
         {hint && <p className="mt-1 text-xs text-neutral-600">{hint}</p>}
       </div>
     </div>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      className="h-4 w-4"
-      aria-hidden="true"
-    >
-      <path strokeLinecap="round" d="M4 4l8 8M12 4l-8 8" />
-    </svg>
   );
 }
 
@@ -1023,18 +1007,13 @@ function ShareButton({
           role="dialog"
           aria-modal="true"
           aria-label="Share or embed graph"
-          className="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-neutral-800 bg-neutral-950 p-4 shadow-2xl"
+          className="glass absolute right-0 top-full z-50 mt-2 w-80 rounded-xl p-4"
         >
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-xs font-semibold text-neutral-300">Share / Embed graph</h2>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close"
-              className="flex h-6 w-6 items-center justify-center rounded text-neutral-600 hover:text-neutral-400"
-            >
-              <CloseIcon />
-            </button>
+            <IconButton size="xs" onClick={() => setOpen(false)} aria-label="Close">
+              <XIcon />
+            </IconButton>
           </div>
 
           <p className="mb-3 text-[11px] leading-relaxed text-neutral-600">

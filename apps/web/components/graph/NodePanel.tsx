@@ -40,6 +40,7 @@ import {
   buildGraphSendContext,
   type RelatedNoteSuggestion,
 } from '../../lib/ai/graph-prompts';
+import { Empty } from '../ui/Empty';
 
 // The markdown renderer (DOMPurify + the markdown parser) is real weight that
 // the graph route otherwise never needs on first load - NodePanel only
@@ -529,10 +530,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       {children}
     </section>
   );
-}
-
-function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs text-neutral-600">{children}</p>;
 }
 
 function EdgeList({

@@ -22,6 +22,7 @@
 import { useRef, useState } from 'react';
 
 import type { EditorTab, SplitMode } from '../../lib/layout/types';
+import { IconButton, XIcon } from '../ui/IconButton';
 
 interface TabBarProps {
   tabs: EditorTab[];
@@ -108,7 +109,7 @@ export function TabBar({
               <button
                 type="button"
                 onClick={() => onActivate(tab.id)}
-                className="flex min-w-0 items-center gap-1.5 py-2 pl-3 pr-1 text-xs focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent-500"
+                className="flex min-w-0 items-center gap-1.5 py-2 pl-3 pr-1 text-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent-500"
                 title={tab.notePath ?? 'Untitled'}
                 aria-label={`${tab.title || 'Untitled'}${tab.dirty ? ', unsaved changes' : ''}`}
               >
@@ -128,18 +129,18 @@ export function TabBar({
                 )}
               </button>
               {/* Close button */}
-              <button
-                type="button"
+              <IconButton
+                size="xs"
                 onClick={(e) => {
                   e.stopPropagation();
                   onClose(tab.id);
                 }}
                 title="Close tab"
                 aria-label={`Close ${tab.title}`}
-                className="mr-1 flex h-4 w-4 shrink-0 items-center justify-center rounded text-neutral-600 opacity-0 transition-opacity hover:bg-neutral-700 hover:text-neutral-300 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-500"
+                className="mr-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
               >
-                <CloseIcon />
-              </button>
+                <XIcon className="h-3 w-3" />
+              </IconButton>
             </div>
           );
         })}
@@ -224,14 +225,6 @@ function SplitButton({
     >
       {children}
     </button>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden>
-      <path d="M1.293 1.293a1 1 0 011.414 0L4 2.586l1.293-1.293a1 1 0 111.414 1.414L5.414 4l1.293 1.293a1 1 0 01-1.414 1.414L4 5.414 2.707 6.707a1 1 0 01-1.414-1.414L2.586 4 1.293 2.707a1 1 0 010-1.414z" />
-    </svg>
   );
 }
 

@@ -342,6 +342,13 @@ device unless the user enables a provider.
   **Resources** - notes as attachable `graphvault://note/<path>` resources (list +
   read, text/markdown). **Prompts** - `summarize_note`, `find_connections`,
   `search_and_synthesize` templates that embed real vault context)
+- ✅ Remote MCP connector — use a self-hosted vault as a Claude.ai "custom
+  connector" (`GRAPHVAULT_MCP_REMOTE_ENABLED`, off by default): a self-hosted
+  OAuth 2.1 authorization server (`/oauth/*`, dynamic client registration,
+  PKCE-mandatory, own login+consent page, short-lived rotating tokens — no
+  external identity provider) plus MCP-over-HTTP (`/mcp`, Streamable HTTP),
+  reusing every `@graphvault/mcp` tool/resource/prompt unmodified. See
+  `docs/deployment.md`.
 - ✅ **AI proxy response cache** - the buffered `POST /v1/ai/chat` path (used by
   the batch analysis features: related notes, gap finding, cluster naming) now
   short-circuits an identical repeat request (same user, resolved model, and
@@ -560,6 +567,28 @@ bottom-0`, viewport-relative) and the mobile pane-switcher nav bar
   headless Chromium: switching to Folder mode instantly recolours the
   canvas into three visually distinct clusters plus a neutral root node,
   with a legend that matches exactly.
+- ✅ **"Liquid Glass" surface treatment + shared icon-button/empty-state
+  primitives** - direct response to user feedback that the UI felt
+  cluttered, inconsistent, and "not Liquid Glass". New
+  `apps/web/components/ui/` (`IconButton`/`XIcon`, `Empty`) consolidates 7
+  hand-duplicated close-button implementations (several as small as 16-20px
+  tap targets) and 2 duplicated one-line empty-state components into shared,
+  consistently-sized primitives (28/32/36px tap targets - never smaller).
+  New `.glass`/`.glass-strong` CSS utilities (translucent `neutral-900` +
+  `backdrop-blur` + a saturation boost, reusing the existing theme-aware
+  `--ring-edge`/elevation tokens) codify the glass look that already existed
+  ad hoc on ~13 overlay surfaces (command palette, assistant panel) into a
+  reusable system, now also applied to the graph view's floating mobile node
+  drawer and the share/embed popover (both genuinely float over the canvas,
+  unlike flush-docked chrome like the tab bar, which stays opaque on
+  purpose - glass only where something is actually layered underneath).
+  Workspace-chrome density fix: tab-bar close buttons and labels, the mobile
+  bottom-nav labels, and the collapsed-sidebar-rail label were all bumped
+  off their cramped 10-16px floor. **Flagged, not done this slice**:
+  `app/settings/page.tsx` is a 4,678-line monolith and is very likely the
+  single biggest remaining source of "cluttered/disorganized" - decomposing
+  it into per-section files is real, valuable follow-up work, too large/risky
+  to bundle into this pass.
 
 ## Milestone 24 - CherryTree-style note hierarchy 🟡
 
